@@ -1,0 +1,75 @@
+<div class="container-fluid">
+  <div class="main-content" *ngIf="!loading && recipe">
+    <h1 class="page-title">Recipies</h1>
+
+    <button class="go-back-btn" (click)="goBack()">Go back</button>
+
+    <div class="recipe-detail-card">
+      <div class="card-content">
+        <div class="card-left">
+          <h2 class="recipe-title">{{recipe.name}}</h2>
+
+          <div class="instructions-section">
+            <h3 class="section-subtitle">Instructions</h3>
+            <div class="instructions-list">
+              <div class="instruction-item" 
+                   *ngFor="let instruction of recipe.instructions; let i = index">
+                <span class="instruction-number">{{i + 1}}.</span>
+                <span class="instruction-text">{{instruction}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="information-section">
+            <h3 class="section-subtitle">Information</h3>
+            <div class="info-grid">
+              <div class="info-block">
+                <div class="info-value">{{recipe.caloriesPerServing}}</div>
+                <div class="info-label">Calories</div>
+              </div>
+              <div class="info-block">
+                <div class="info-value">{{recipe.rating}}</div>
+                <div class="info-label">Rating</div>
+              </div>
+              <div class="info-block">
+                <div class="info-value">{{recipe.prepTimeMinutes}}</div>
+                <div class="info-label">Prep time<br>minutes</div>
+              </div>
+              <div class="info-block">
+                <div class="info-value">{{recipe.cookTimeMinutes}}</div>
+                <div class="info-label">Cook time<br>minutes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-right">
+          <img [src]="recipe.image" [alt]="recipe.name" class="recipe-image">
+        </div>
+      </div>
+    </div>
+
+    <div class="more-recipes-section">
+      <h2 class="section-title">More recipes</h2>
+      <div class="more-recipes-grid">
+        <div class="more-recipe-card" 
+             *ngFor="let recipe of moreRecipes"
+             (click)="viewRecipe(recipe)">
+          <img [src]="recipe.image" [alt]="recipe.name" class="more-recipe-image">
+          <h4 class="more-recipe-title">{{recipe.name}}</h4>
+          <p class="more-recipe-time">{{recipe.cookTimeMinutes}} min cooktime</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-container" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading recipe...</p>
+  </div>
+
+  <div class="error-container" *ngIf="!loading && !recipe">
+    <h3>Recipe not found</h3>
+    <button class="go-back-btn" (click)="goBack()">Back to recipes</button>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="container-fluid">
+  <div class="main-content">
+    <h1 class="page-title">Recipies</h1>
+
+    <div class="difficulty-filters">
+      <span *ngFor="let difficulty of difficulties" 
+            class="filter-item"
+            [class.active]="currentDifficulty === difficulty.value"
+            (click)="onDifficultyChange(difficulty.value)">
+        {{difficulty.name}}
+      </span>
+    </div>
+
+    <div class="categories-vertical">
+      <span *ngFor="let category of categories"
+            class="category-item"
+            [class.active]="currentCategory === category.route"
+            (click)="onCategoryChange(category.route)">
+        {{category.name}}
+      </span>
+    </div>
+
+    <div class="recipes-section">
+      <div class="recipes-scroll" *ngIf="filteredRecipes.length > 0">
+        <div class="recipe-card" 
+             *ngFor="let recipe of filteredRecipes" 
+             (click)="viewRecipe(recipe)">
+
+          <div class="card-content">
+            <div class="card-left">
+              <h3 class="recipe-title">{{recipe.name}}</h3>
+
+              <div class="ingredients-section">
+                <h4 class="section-subtitle">Ingredients</h4>
+                <div class="ingredient-tags">
+                  <span class="ingredient-tag" 
+                        *ngFor="let ingredient of recipe.ingredients.slice(0, 8)">
+                    {{ingredient}}
+                  </span>
+                </div>
+              </div>
+
+              <div class="information-section">
+                <h4 class="section-subtitle">Information</h4>
+                <div class="info-grid">
+                  <div class="info-block">
+                    <div class="info-value">{{recipe.caloriesPerServing}}</div>
+                    <div class="info-label">Calories</div>
+                  </div>
+                  <div class="info-block">
+                    <div class="info-value">{{recipe.rating}}</div>
+                    <div class="info-label">Rating</div>
+                  </div>
+                  <div class="info-block">
+                    <div class="info-value">{{recipe.prepTimeMinutes}}</div>
+                    <div class="info-label">Prep time<br>minutes</div>
+                  </div>
+                  <div class="info-block">
+                    <div class="info-value">{{recipe.cookTimeMinutes}}</div>
+                    <div class="info-label">Cook time<br>minutes</div>
+                  </div>
+                </div>
+
+                <button class="recipe-button">Recipe</button>
+              </div>
+            </div>
+
+            <div class="card-right">
+              <img [src]="recipe.image" [alt]="recipe.name" class="recipe-image">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="more-recipes-section">
+      <h2 class="section-title">More recipes</h2>
+      <div class="more-recipes-grid">
+        <div class="more-recipe-card" 
+             *ngFor="let recipe of recipes.slice(0, 6)"
+             (click)="viewRecipe(recipe)">
+          <img [src]="recipe.image" [alt]="recipe.name" class="more-recipe-image">
+          <h4 class="more-recipe-title">{{recipe.name}}</h4>
+          <p class="more-recipe-time">{{recipe.cookTimeMinutes}} min cooktime</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
